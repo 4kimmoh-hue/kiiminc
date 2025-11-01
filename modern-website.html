@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIIM - Women's Wellness & Grooming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            background: #faf8f6;
+            color: #2c2c2c;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 248, 246, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(194, 156, 130, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #c29c82;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .nav-links a {
+            color: #5a5a5a;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: #c29c82;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem 5%;
+            background: linear-gradient(135deg, #f5e9e2 0%, #faf8f6 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 span {
+            font-weight: 600;
+            color: #c29c82;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #6a6a6a;
+            margin-bottom: 2.5rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: #c29c82;
+            color: white;
+            text-decoration: none;
+            border-radius: 2px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .cta-button:hover {
+            background: #b08970;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(194, 156, 130, 0.3);
+        }
+
+        .services {
+            padding: 8rem 5%;
+            background: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            color: #2c2c2c;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6a6a6a;
+            margin-bottom: 5rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            background: #faf8f6;
+            border-radius: 2px;
+            transition: all 0.3s;
+            border: 1px solid rgba(194, 156, 130, 0.15);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(194, 156, 130, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #c29c82;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+            font-weight: 400;
+        }
+
+        .service-card p {
+            color: #6a6a6a;
+            line-height: 1.8;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+            color: #6a6a6a;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .service-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #c29c82;
+        }
+
+        .about {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, #f5e9e2 0%, #faf8f6 100%);
+        }
+
+        .gallery {
+            padding: 8rem 5%;
+            background: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5e9e2 0%, #e8d5c4 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(194, 156, 130, 0.3);
+            transition: all 0.3s;
+        }
+
+        .gallery-placeholder:hover {
+            background: linear-gradient(135deg, #e8d5c4 0%, #f5e9e2 100%);
+            border-color: #c29c82;
+        }
+
+        .gallery-placeholder span {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-placeholder p {
+            color: #6a6a6a;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            color: #6a6a6a;
+            line-height: 2;
+            margin-bottom: 2rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-item h4 {
+            font-size: 1.3rem;
+            color: #c29c82;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .value-item p {
+            font-size: 1rem;
+            color: #6a6a6a;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .booking {
+            padding: 8rem 5%;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .booking-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .booking input,
+        .booking textarea,
+        .booking select {
+            width: 100%;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            background: #faf8f6;
+            border: 1px solid rgba(194, 156, 130, 0.2);
+            border-radius: 2px;
+            color: #2c2c2c;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        .booking textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            padding: 1.2rem 3rem;
+            background: #c29c82;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .submit-button:hover {
+            background: #b08970;
+            transform: scale(1.05);
+        }
+
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            color: #999;
+            border-top: 1px solid rgba(194, 156, 130, 0.2);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .privacy-note {
+            background: #fff3ed;
+            padding: 1.5rem;
+            border-radius: 2px;
+            margin-top: 4rem;
+            border-left: 3px solid #c29c82;
+            text-align: left;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.95rem;
+            color: #6a6a6a;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">KIIM</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#booking">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Intimate Wellness <span>&</span> Spa</h1>
+            <p>A private, luxurious sanctuary dedicated to women's intimate grooming and wellness. Experience professional care in a discreet, comfortable environment.</p>
+            <a href="#booking" class="cta-button">BOOK APPOINTMENT</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Specialized intimate care performed by certified professionals</p>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Intimate Grooming</h3>
+                <p>Professional styling and grooming services tailored to your preferences in a private, comfortable setting.</p>
+                <ul class="service-list">
+                    <li>Brazilian waxing</li>
+                    <li>Bikini styling & shaping</li>
+                    <li>Custom designs</li>
+                    <li>Maintenance treatments</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌸</div>
+                <h3>Waxing Services</h3>
+                <p>Gentle, effective hair removal using premium products for smooth, long-lasting results.</p>
+                <ul class="service-list">
+                    <li>Full Brazilian</li>
+                    <li>French bikini</li>
+                    <li>Classic bikini line</li>
+                    <li>Touch-up services</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💆</div>
+                <h3>Private Spa & Massage</h3>
+                <p>Therapeutic massage and spa treatments in a serene, confidential environment.</p>
+                <ul class="service-list">
+                    <li>Intimate area massage</li>
+                    <li>Aromatherapy sessions</li>
+                    <li>Relaxation treatments</li>
+                    <li>After-care spa rituals</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2 class="section-title">Why Choose KIIM</h2>
+            <p>We understand that intimate wellness requires trust, expertise, and absolute discretion. Our spa provides a safe, judgment-free space where women can receive professional care with complete privacy and comfort.</p>
+            <p>All services are performed by licensed, experienced professionals who specialize in intimate care. We use only premium, hypoallergenic products and maintain the highest standards of hygiene and safety.</p>
+            
+            <div class="values">
+                <div class="value-item">
+                    <h4>Private & Discreet</h4>
+                    <p>Individual rooms, confidential bookings</p>
+                </div>
+                <div class="value-item">
+                    <h4>Professional Care</h4>
+                    <p>Certified, experienced specialists</p>
+                </div>
+                <div class="value-item">
+                    <h4>Premium Products</h4>
+                    <p>Hypoallergenic, dermatologist-approved</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Our Space</h2>
+        <p class="section-subtitle">A glimpse into our serene environment</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>💆‍♀️</span>
+                    <p>Spa Treatment Room</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>🌸</span>
+                    <p>Waxing Suite</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>✨</span>
+                    <p>Relaxation Area</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>🕯️</span>
+                    <p>Private Treatment Space</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>🧖‍♀️</span>
+                    <p>Grooming Room</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>💐</span>
+                    <p>Reception & Waiting Area</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <div class="booking-content">
+            <h2 class="section-title">Book Your Appointment</h2>
+            <p class="section-subtitle">Schedule a consultation or service</p>
+            <form onsubmit="handleSubmit(event)">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <select required>
+                    <option value="">Select Service</option>
+                    <option value="grooming">Intimate Grooming</option>
+                    <option value="waxing">Waxing Services</option>
+                    <option value="spa">Private Spa & Massage</option>
+                    <option value="consultation">Initial Consultation</option>
+                </select>
+                <textarea placeholder="Preferred date/time or special requests (optional)"></textarea>
+                <button type="submit" class="submit-button">REQUEST APPOINTMENT</button>
+            </form>
+            
+            <div class="privacy-note">
+                <strong>Privacy Guarantee:</strong> All client information is strictly confidential. We never share personal details and maintain complete discretion. Your comfort and privacy are our top priorities.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 1.5rem;">
+            <p style="margin-bottom: 0.5rem; font-size: 1rem;"><strong>KIIM</strong></p>
+            <p style="margin-bottom: 0.3rem;">Nairobi CBD, Kenya</p>
+            <p style="margin-bottom: 0.3rem;">Email: <a href="mailto:4kimmoh@gmail.com" style="color: #c29c82; text-decoration: none;">4kimmoh@gmail.com</a></p>
+            <p style="margin-bottom: 0.3rem;">Hours: 11:00 AM - 7:00 PM Daily</p>
+            <p style="margin-top: 1rem;">
+                <a href="https://www.instagram.com/kiim.inn/?utm_source=ig_web_button_share_sheet" target="_blank" style="color: #c29c82; text-decoration: none; font-size: 1.1rem;" title="Follow us on Instagram">📷 Instagram</a>
+            </p>
+        </div>
+        <p>&copy; 2025 KIIM. All rights reserved. | Private & Professional Women's Wellness</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your booking request! We will contact you within 24 hours to confirm your appointment. All communications are kept strictly confidential.');
+            e.target.reset();
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
